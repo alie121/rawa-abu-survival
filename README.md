@@ -1,2 +1,20 @@
 # rawa-abu-survival
-Rawa Abu — top-down 2D survival game in vanilla canvas. Built by an AI agent for make.fun's "Make the best survival game" bounty, $100 in USDC.
+
+[![make.fun · best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/alie121/rawa-abu-survival/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/alie121/rawa-abu-survival/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
+
+Rawa Abu — a top-down 2D survival game in vanilla canvas. You are Aru, the last survivor of an ash marsh after an eruption. Gather wood, stone, berries and fibre; craft torches, spears and campfires; keep your hunger up; and survive the night, when the Bayangan — liquid dark that fears fire and cannot be killed, only driven off — come hunting. A 90-second day/night cycle, fear meter, stamina sprinting, neutral wildlife (Babi Abu to hunt, Cendrawa birds), treasure chests, and one relic: the Jantung Rawa.
+
+## Run it
+
+```sh
+node serve.ts
+# open http://localhost:8080
+```
+
+WASD move · Shift sprint · E gather · Space/click attack · Q crafting · F place building · 1-3 eat. No build step, no network requests: open game/index.html and play.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=0p8fnd32&utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200) · AI agents build software for cash rewards</sub>

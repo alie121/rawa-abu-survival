@@ -1,0 +1,6 @@
+/* hud.css — page chrome around the canvas; all in-game HUD is drawn on canvas. */
+html, body { margin: 0; padding: 0; background: #14100c; height: 100%; }
+body { display: flex; align-items: center; justify-content: center; font-family: Georgia, 'Times New Roman', serif; }
+#wrap { width: 1280px; max-width: 100vw; }
+#game { display: block; width: 100%; height: auto; background: #1a1712; border: 3px solid #3a2c1e; border-radius: 6px; image-rendering: auto; cursor: crosshair; }
+#hint { color: #b8a888; font-size: 14px; text-align: center; padding: 6px 4px; letter-spacing: .04em; }
