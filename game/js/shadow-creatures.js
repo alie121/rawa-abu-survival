@@ -1,6 +1,8 @@
 // shadow-creatures.js — the Bayangan: liquid dark that only moves in the
 // dark, hunts the player at night, fears fire, and can be driven off with
-// a spear but never killed outright.
+// a spear but never killed outright. A shadow that reaches the firelight
+// does not run away and vanish: it stalks the edge of the light, circling
+// the fire all night, so a besieged campfire stays tense until dawn.
 import { clamp, dist, makeRng } from './config.js';
 import { NIGHT_START, DUSK_START } from './config.js';
 
@@ -15,6 +17,21 @@ function fireDistance(G, x, y) {
   }
   if (G.player.torch > 0) d = Math.min(d, dist(x, y, G.player.x, G.player.y));
   return d;
+}
+
+function nearestFire(G, x, y) {
+  let best = null, bd = 1e9;
+  for (const b of G.buildings) {
+    if (b.kind === 'campfire' || b.kind === 'furnace' || b.kind === 'beacon') {
+      const d = dist(x, y, b.x, b.y);
+      if (d < bd) { bd = d; best = { x: b.x, y: b.y, d }; }
+    }
+  }
+  if (G.player.torch > 0) {
+    const d = dist(x, y, G.player.x, G.player.y);
+    if (d < bd) { bd = d; best = { x: G.player.x, y: G.player.y, d }; }
+  }
+  return best;
 }
 
 export function spawnShadows(G) {
@@ -47,11 +64,22 @@ export function updateShadows(G, dt) {
     const dFire = fireDistance(G, s.x, s.y);
     const dPlayer = dist(s.x, s.y, p.x, p.y);
     let vx = 0, vy = 0;
-    if (s.fleeT > 0 || s.repelT > 0 || dFire < 130) {
-      // Flee: away from the player and away from the fire.
+    if (s.repelT > 0 || s.fleeT > 0) {
+      // Driven off by spear or spikes: flee away from the player, fast.
       const a = Math.atan2(s.y - p.y, s.x - p.x);
       vx = Math.cos(a); vy = Math.sin(a);
       s.state = 'flee';
+    } else if (dFire < 130) {
+      // Stalk the edge of the light: orbit the nearest fire at ~150px,
+      // visible and menacing all night, but unable to cross the light.
+      const fire = nearestFire(G, s.x, s.y);
+      const dx = s.x - fire.x, dy = s.y - fire.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const tx = -dy / d, ty = dx / d;
+      const corr = (150 - d) / 150;
+      vx = tx * 0.9 + (dx / d) * corr;
+      vy = ty * 0.9 + (dy / d) * corr;
+      s.state = 'stalk';
     } else if (dPlayer < 700) {
       const a = Math.atan2(p.y - s.y, p.x - s.x);
       vx = Math.cos(a); vy = Math.sin(a);
@@ -67,7 +95,7 @@ export function updateShadows(G, dt) {
       s.state = 'drift';
       vx = Math.cos(s.wob * 0.4); vy = Math.sin(s.wob * 0.3);
     }
-    const sp = s.speed * slow * (s.state === 'flee' ? 1.5 : 1);
+    const sp = s.speed * slow * (s.state === 'flee' ? 1.5 : s.state === 'stalk' ? 0.85 : 1);
     s.x = clamp(s.x + vx * sp * dt + Math.sin(s.wob) * 12 * dt, 40, 3160);
     s.y = clamp(s.y + vy * sp * dt + Math.cos(s.wob * 0.7) * 12 * dt, 40, 2360);
     // Dawn burns them away; a repelled shadow that flees far also dissolves.

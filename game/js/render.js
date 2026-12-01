@@ -283,7 +283,7 @@ function drawShadows(G) {
     g.fillStyle = '#1a1a2a';
     g.beginPath(); g.arc(x - 6, y - 6, 1.4, 0, 6.29); g.fill();
     g.beginPath(); g.arc(x + 6, y - 6, 1.4, 0, 6.29); g.fill();
-    txt(g, s.state === 'flee' ? 'SHADOW FLEES' : 'SHADOW', x, y - 36, 13, '#b9c8ff', 'center');
+    txt(g, s.state === 'flee' ? 'SHADOW FLEES' : s.state === 'stalk' ? 'SHADOW STALKS' : 'SHADOW', x, y - 36, 13, '#b9c8ff', 'center');
   }
 }
 
