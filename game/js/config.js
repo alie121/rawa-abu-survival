@@ -16,7 +16,7 @@ export const STAMINA_MAX = 100;
 export const STAMINA_DRAIN = 26;      // per second while sprinting
 export const STAMINA_REGEN = 16;
 export const HUNGER_MAX = 100;
-export const HUNGER_DRAIN = 100 / 240; // empty in ~4 minutes without food
+export const HUNGER_DRAIN = 100 / 300; // empty in ~5 minutes without food
 export const HP_MAX = 100;
 export const STARVE_DPS = 2.5;
 export const SHADOW_TOUCH_DPS = 9;
@@ -41,9 +41,9 @@ export function lerp(a, b, t) { return a + (b - a) * t; }
 // Crafting recipes: id, tab, name, cost, what it does. Costs are really spent.
 export const RECIPES = [
   { id: 'torch', tab: 'alat', name: 'Torch', cost: { wood: 2, fiber: 1 }, desc: 'A small light that follows you. Shadows keep their distance.' },
-  { id: 'spear', tab: 'alat', name: 'Stone Spear', cost: { wood: 3, stone: 2 }, desc: 'Strike Shadows & hunt Ash Boars. Medium reach.' },
+  { id: 'spear', tab: 'alat', name: 'Stone Spear', cost: { wood: 2, stone: 1 }, desc: 'Strike Shadows & hunt Ash Boars. Medium reach.' },
   { id: 'spear2', tab: 'alat', name: 'Ember Spear', cost: { wood: 4, stone: 4, fiber: 2 }, desc: 'Stone spear tempered in embers. Longer, harder hits.' },
-  { id: 'campfire', tab: 'bangunan', name: 'Campfire', cost: { wood: 6, stone: 3 }, desc: 'An oasis of light. Shadows stay away. Roast food here.' },
+  { id: 'campfire', tab: 'bangunan', name: 'Campfire', cost: { wood: 5, stone: 2 }, desc: 'An oasis of light. Shadows stay away. Roast food here.' },
   { id: 'furnace', tab: 'bangunan', name: 'Furnace', cost: { stone: 8, wood: 4 }, desc: 'Cooks 2x faster. Bigger light than a campfire.' },
   { id: 'beacon', tab: 'bangunan', name: 'Beacon Tower', cost: { wood: 10, stone: 8 }, desc: '2x light radius. A night lighthouse in the marsh.' },
   { id: 'wall', tab: 'bangunan', name: 'Wooden Wall', cost: { wood: 5 }, desc: 'Blocks Shadows & Ash Boars. Can be smashed down.' },

@@ -7,7 +7,7 @@ export function createPlayer(x, y) {
   return {
     x, y, dir: 1, moving: false, sprinting: false,
     hp: HP_MAX, hunger: 82, stamina: STAMINA_MAX,
-    inv: { wood: 0, stone: 0, berry: 0, fiber: 0, rawMeat: 0, meat: 0 },
+    inv: { wood: 2, stone: 1, berry: 0, fiber: 0, rawMeat: 0, meat: 0 },
     spear: 0, torch: 0, hasRelic: false, relicSlowT: 0,
     swingT: 0, swingCd: 0, gatherCd: 0, hurtT: 0, eatT: 0, stepT: 0, footprints: [],
   };
@@ -83,6 +83,10 @@ export function gatherAction(G) {
   if (r.hp > 0) { G.fx.popup(G, r.x, r.y - 34, resourceLabel(r).split(' — ')[0], '#e8dcc0'); return; }
   const gain = { tree: ['wood', 3], rock: ['stone', 3], bush: ['berry', 3], grass: ['fiber', 2] }[r.kind];
   p.inv[gain[0]] += gain[1];
+  // Cumulative counters feed the First Night quests (quests.js); the
+  // starting stash does not count, only what the player actually gathers.
+  if (gain[0] === 'wood') G.stats.wood += gain[1];
+  if (gain[0] === 'stone') G.stats.stone += gain[1];
   G.fx.popup(G, r.x, r.y - 34, `+${gain[1]} ${gain[0] === 'wood' ? 'wood' : gain[0] === 'stone' ? 'stone' : gain[0] === 'berry' ? 'berries' : 'fiber'}`, '#ffe9a8');
   G.fx.burst(G, r.x, r.y - 10, '#ffe9a8', 12);
   G.audio.pickup();

@@ -12,6 +12,7 @@ import { fearLabel } from './fear.js';
 import { minimapRect, toMinimap, edgeArrow } from './minimap.js';
 import { recipesFor, TABS } from './crafting.js';
 import { DAY_GOALS, TIPS } from './config.js';
+import { questState } from './quests.js';
 import { ZOOM, TILT, project, worldToScreen, sortDrawables } from './projection.js';
 import {
   drawTree, drawRock, drawBush, drawGrass,
@@ -353,10 +354,23 @@ export function drawHud(G) {
   g.beginPath(); g.arc(fx0, fy0, 26, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * (G.fear / 100))); g.stroke();
   txt(g, 'FEAR', fx0, fy0 - 2, 14, '#ff9a7a', 'center');
   txt(g, fearLabel(G.fear), fx0, fy0 + 15, 12, '#ffb0a0', 'center');
-  // Goal line under the bars.
-  const goal = DAY_GOALS[Math.min(day - 1, DAY_GOALS.length - 1)];
-  const done = (day === 1 && G.goalsDone.has('campfire')) || (day === 2 && G.goalsDone.has('wall'));
-  txt(g, `GOAL: ${goal}${done ? '  ✓ DONE' : ''}`, 12, 160, 17, done ? '#a8e6a1' : '#ffe9a8', 'left');
+  // First Night quest panel under the bars, while the chain is open;
+  // once it is done the nightly GOAL line takes over (nights 2-5).
+  const qs = questState(G);
+  if (!qs.allDone) {
+    g.fillStyle = 'rgba(12,10,8,0.72)';
+    g.fillRect(10, 166, 300, 22 + qs.list.length * 19);
+    g.strokeStyle = '#8a6a3a'; g.lineWidth = 1; g.strokeRect(10, 166, 300, 22 + qs.list.length * 19);
+    txt(g, 'FIRST NIGHT', 22, 178, 14, '#ffb14d', 'left');
+    qs.list.forEach((q, i) => {
+      const label = q.done ? `✓ ${q.text}` : q.isCurrent ? `› ${q.text}  (${q.cur}/${q.target})` : `· ${q.text}`;
+      txt(g, label, 22, 196 + i * 19, 15, q.done ? '#a8e6a1' : q.isCurrent ? '#ffe9a8' : '#8a8078', 'left');
+    });
+  } else {
+    const goal = DAY_GOALS[Math.min(day - 1, DAY_GOALS.length - 1)];
+    const done = (day === 1 && G.goalsDone.has('campfire')) || (day === 2 && G.goalsDone.has('wall'));
+    txt(g, `GOAL: ${goal}${done ? '  ✓ DONE' : ''}`, 12, 160, 17, done ? '#a8e6a1' : '#ffe9a8', 'left');
+  }
   // Minimap.
   const r = minimapRect();
   g.fillStyle = 'rgba(12,10,8,0.85)'; g.fillRect(r.x - 2, r.y - 2, r.w + 4, r.h + 4);
@@ -419,7 +433,9 @@ export function drawHud(G) {
     g.fillStyle = it.c; g.fillRect(x + 19, y + 9, 24, 24);
     txt(g, String(it.n), x + 31, y + 21, 22, '#fff', 'center');
     txt(g, it.s, x + 31, y + 50, 10, '#e8dcc0', 'center');
-    if (it.key) txt(g, `[${it.key}]`, x + 31, y - 9, 12, '#b8a888', 'center');
+    // Eat key hint inside the slot's top-right corner — never above it,
+    // where it would collide with the edge-arrow label's plate.
+    if (it.key) txt(g, `[${it.key}]`, x + 58, y + 9, 11, '#b8a888', 'right');
   });
   // Spear + torch status next to hotbar.
   txt(g, p.spear === 2 ? 'EMBER SPEAR' : p.spear === 1 ? 'STONE SPEAR' : 'NO SPEAR — press Q', 700, VIEW_H - 52, 17, p.spear ? '#ffe9a8' : '#ff9a7a', 'left');
@@ -501,7 +517,8 @@ function drawTitle(G) {
   txt(g, 'RAWA ABU', VIEW_W / 2, 150, 60, '#ffb14d', 'center');
   txt(g, 'The last survivor in the foggy marsh after the eruption', VIEW_W / 2, 200, 21, '#e8dcc0', 'center');
   txt(g, 'Gather wood, stone, berries & fiber. Craft a torch & campfire before dusk.', VIEW_W / 2, 248, 18, '#d8c8b8', 'center');
-  txt(g, 'The night belongs to the Shadows — they fear fire, but cannot be killed.', VIEW_W / 2, 280, 18, '#d8c8b8', 'center');
+  txt(g, 'Follow the FIRST NIGHT quests (top left) — each one teaches a skill.', VIEW_W / 2, 274, 18, '#ffd27a', 'center');
+  txt(g, 'The night belongs to the Shadows — they fear fire, but cannot be killed.', VIEW_W / 2, 306, 18, '#d8c8b8', 'center');
   txt(g, 'WASD move · Shift sprint · E gather · Space/click attack · Q craft · F build', VIEW_W / 2, 330, 17, '#b8a888', 'center');
   txt(g, 'CLICK / PRESS ANY KEY TO START', VIEW_W / 2, 396, 24, '#ffd27a', 'center');
 }

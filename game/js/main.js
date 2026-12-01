@@ -36,7 +36,7 @@ function newGame() {
     fear: 0, dead: false, deathT: 0, deathStats: null,
     placing: null, shadowSpawnT: 0, shake: 0, sceneTag: '',
     goalsDone: new Set(), shotMode: null, tipT: 0,
-    stats: { gathered: 0, crafted: 0, driven: 0, pigs: 0 },
+    stats: { gathered: 0, crafted: 0, driven: 0, pigs: 0, wood: 0, stone: 0 },
   };
   G.fx = Object.assign(G.fx, {});
   G.keys = G.input.keys;

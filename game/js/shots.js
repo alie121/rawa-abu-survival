@@ -15,6 +15,10 @@ export function stageShot(G, name) {
   // Common dense setup: a stocked survivor near fire, resources all around.
   p.inv = { wood: 14, stone: 9, berry: 6, fiber: 7, rawMeat: 2, meat: 2 };
   p.spear = 2; p.torch = 1;
+  // The staged survivor already lived the First Night arc: the quest
+  // panel shows the chain nearly done, with "Survive Night 1" current.
+  G.stats.wood = 5; G.stats.stone = 3;
+  G.goalsDone.add('campfire');
   p.hp = 82; p.hunger = 74; p.stamina = 68;
   // Extra resources + props clustered near the player so no shot looks empty.
   const kinds = ['tree', 'bush', 'rock', 'grass', 'tree', 'bush', 'rock', 'grass', 'tree', 'bush', 'tree', 'grass', 'rock', 'bush'];
