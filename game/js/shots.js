@@ -59,14 +59,14 @@ export function stageShot(G, name) {
     ];
     G.shadows = [
       { x: cx + 280, y: cy - 20, hp: 3, state: 'hunt', repelT: 0, fleeT: 0, wob: 1, speed: 60, size: 1.0 },
-      { x: cx - 260, y: cy + 60, hp: 3, state: 'hunt', repelT: 0, fleeT: 0, wob: 2.5, speed: 60, size: 1.15 },
+      { x: cx + 230, y: cy + 90, hp: 3, state: 'hunt', repelT: 0, fleeT: 0, wob: 2.5, speed: 60, size: 1.15 },
     ];
     // A tree right in Aru's swing path, with wood chips flying.
     G.world.resources.push({ kind: 'tree', x: cx + 70, y: cy - 30, hp: 3 });
     G.fx.burst(G, cx + 70, cy - 40, '#8a6a3a', 10, 10);
     G.fear = 34;
     G.fx.popup(G, cx - 50, cy - 70, '+3 WOOD', '#ffd27a', 10);
-    G.sceneTag = 'GOLDEN AFTERNOON — CAMPFIRE LIT, SHADOWS CLOSING IN';
+    G.sceneTag = 'GOLDEN AFTERNOON — SHADOWS CLOSING IN';
   } else if (name === 'night') {
     G.time = 258; // deep night, night 3
     p.x = cx; p.y = cy;
@@ -82,18 +82,20 @@ export function stageShot(G, name) {
   } else if (name === 'craft') {
     G.time = 30; // bright day, crafting menu open
     p.x = cx; p.y = cy;
-    G.crafting.open = true; G.crafting.tab = 'bangunan'; G.crafting.sel = 0;
+    G.crafting.open = true; G.crafting.tab = 'bangunan'; G.crafting.sel = 3; // Wooden Wall selected
     // The crafting panel covers the right 512px: move the base + animals
-    // to the left half so the world still shows beside the panel.
+    // to the left half so the world still shows beside the panel. The
+    // quest panel (y 320..494) and the scene-tag plate (y 235..265) frame
+    // the free band below: buildings sit in y 500..580, clear of both.
     G.buildings = [
-      { kind: 'campfire', x: cx - 140, y: cy + 30, hp: 9999, flick: 0 },
-      { kind: 'furnace', x: cx - 260, y: cy + 90, hp: 9999, flick: 0 },
-      { kind: 'wall', x: cx - 60, y: cy - 60, hp: 40, flick: 0 },
-      { kind: 'wall', x: cx - 160, y: cy - 60, hp: 40, flick: 0 },
-      { kind: 'spikes', x: cx - 210, y: cy - 30, hp: 9999, flick: 0 },
+      { kind: 'campfire', x: cx - 140, y: cy + 150, hp: 9999, flick: 0 },
+      { kind: 'furnace', x: cx - 260, y: cy + 170, hp: 9999, flick: 0 },
+      { kind: 'wall', x: cx - 60, y: cy - 40, hp: 40, flick: 0 },
+      { kind: 'wall', x: cx - 160, y: cy - 40, hp: 40, flick: 0 },
+      { kind: 'spikes', x: cx - 210, y: cy + 130, hp: 9999, flick: 0 },
     ];
     G.pigs = [
-      { x: cx - 230, y: cy - 90, hp: 2, dir: 1, wanderT: 2, fleeT: 0, vx: 0, vy: 0, graze: 1 },
+      { x: cx + 40, y: cy - 90, hp: 2, dir: 1, wanderT: 2, fleeT: 0, vx: 0, vy: 0, graze: 1 },
       { x: cx - 250, y: cy + 120, hp: 2, dir: -1, wanderT: 2, fleeT: 0, vx: 0, vy: 0, graze: 2 },
     ];
     G.sceneTag = 'DAYLIGHT — PLANNING DEFENSES BEFORE DUSK';
@@ -103,7 +105,7 @@ export function stageShot(G, name) {
     p.hp = 71; p.hunger = 63; p.stamina = 55;
     p.dir = -1; // face the shadow on the left
     p.swingT = 1.66; // frozen mid-swing at capture
-    G.shadows = [{ x: cx - 110, y: cy + 30, hp: 3, state: 'hunt', repelT: 0, fleeT: 0, wob: 1, speed: 60, size: 1.1, telegraphT: 2.0, lungeT: 0 }];
+    G.shadows = [{ x: cx - 110, y: cy + 30, hp: 3, state: 'hunt', repelT: 0, fleeT: 0, wob: 1, speed: 60, size: 1.3, telegraphT: 2.0, lungeT: 0 }];
     G.pigs = [{ x: cx + 220, y: cy + 80, hp: 1, dir: -1, wanderT: 0, fleeT: 1.5, vx: -60, vy: 0, graze: 1 }];
     G.fear = 58;
     G.fx.burst(G, cx - 110, cy + 30, '#8fa3ff', 14, 10);

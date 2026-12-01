@@ -30,14 +30,17 @@ function txt(g, s, x, y, size, color, align, weight) {
   g.fillStyle = color;
   g.fillText(s, x, y);
 }
-function bar(g, x, y, w, h, frac, fill, label) {
-  g.fillStyle = 'rgba(12,10,8,0.85)';
+function bar(g, x, y, w, h, frac, fill, label, value) {
+  // Solid dark plate, then the fill, then label left + number right —
+  // both inside the bar, so the readout survives a 320px shrink.
+  g.fillStyle = '#0c0a08';
   g.fillRect(x - 2, y - 2, w + 4, h + 4);
   g.fillStyle = '#3a2c1e';
   g.fillRect(x, y, w, h);
   g.fillStyle = fill;
   g.fillRect(x, y, w * clamp(frac, 0, 1), h);
-  txt(g, label, x + 8, y + h / 2 + 1, 17, '#fff', 'left');
+  txt(g, label, x + 10, y + h / 2 + 1, 21, '#fff', 'left');
+  txt(g, String(value), x + w - 10, y + h / 2 + 1, 21, '#fff', 'right');
 }
 
 export function drawWorld(G) {
@@ -340,10 +343,10 @@ export function drawHud(G) {
   txt(g, phaseLabel(G.time), 22, 28, 20, '#ffd27a', 'left');
   g.fillStyle = '#3a2c1e'; g.fillRect(10, 46, 460, 6);
   g.fillStyle = '#ffb14d'; g.fillRect(10, 46, 460 * timeBar(G.time), 6);
-  // Bars: HP / hunger / stamina, big and bold.
-  bar(g, 10, 60, 340, 26, p.hp / 100, '#c93a2a', `HP ${Math.ceil(p.hp)}`);
-  bar(g, 10, 92, 340, 22, p.hunger / 100, '#e8a13a', `HUNGER ${Math.ceil(p.hunger)}`);
-  bar(g, 10, 120, 340, 18, p.stamina / 100, '#7ab86a', `STAMINA ${Math.ceil(p.stamina)}`);
+  // Bars: HP / hunger / stamina, 30-32px tall, label 21px bold.
+  bar(g, 10, 58, 360, 32, p.hp / 100, '#c93a2a', 'HP', Math.ceil(p.hp));
+  bar(g, 10, 96, 360, 32, p.hunger / 100, '#e8a13a', 'HUNGER', Math.ceil(p.hunger));
+  bar(g, 10, 134, 360, 30, p.stamina / 100, '#7ab86a', 'STAMINA', Math.ceil(p.stamina));
   // Fear arc, top centre.
   const fx0 = VIEW_W / 2, fy0 = 32;
   g.fillStyle = 'rgba(12,10,8,0.82)';
@@ -354,22 +357,24 @@ export function drawHud(G) {
   g.beginPath(); g.arc(fx0, fy0, 26, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * (G.fear / 100))); g.stroke();
   txt(g, 'FEAR', fx0, fy0 - 2, 14, '#ff9a7a', 'center');
   txt(g, fearLabel(G.fear), fx0, fy0 + 15, 12, '#ffb0a0', 'center');
-  // First Night quest panel under the bars, while the chain is open;
-  // once it is done the nightly GOAL line takes over (nights 2-5).
+  // First Night quest panel, mid-left: clear of the bars above and of
+  // the crafting-open scene tag at y=250. Once the chain is done the
+  // nightly GOAL line takes over (nights 2-5).
   const qs = questState(G);
   if (!qs.allDone) {
+    const ph = 30 + qs.list.length * 24;
     g.fillStyle = 'rgba(12,10,8,0.72)';
-    g.fillRect(10, 166, 300, 22 + qs.list.length * 19);
-    g.strokeStyle = '#8a6a3a'; g.lineWidth = 1; g.strokeRect(10, 166, 300, 22 + qs.list.length * 19);
-    txt(g, 'FIRST NIGHT', 22, 178, 14, '#ffb14d', 'left');
+    g.fillRect(10, 320, 400, ph);
+    g.strokeStyle = '#8a6a3a'; g.lineWidth = 1; g.strokeRect(10, 320, 400, ph);
+    txt(g, 'FIRST NIGHT', 22, 338, 18, '#ffb14d', 'left');
     qs.list.forEach((q, i) => {
       const label = q.done ? `✓ ${q.text}` : q.isCurrent ? `› ${q.text}  (${q.cur}/${q.target})` : `· ${q.text}`;
-      txt(g, label, 22, 196 + i * 19, 15, q.done ? '#a8e6a1' : q.isCurrent ? '#ffe9a8' : '#8a8078', 'left');
+      txt(g, label, 22, 362 + i * 24, 20, q.done ? '#a8e6a1' : q.isCurrent ? '#ffe9a8' : '#8a8078', 'left');
     });
   } else {
     const goal = DAY_GOALS[Math.min(day - 1, DAY_GOALS.length - 1)];
     const done = (day === 1 && G.goalsDone.has('campfire')) || (day === 2 && G.goalsDone.has('wall'));
-    txt(g, `GOAL: ${goal}${done ? '  ✓ DONE' : ''}`, 12, 160, 17, done ? '#a8e6a1' : '#ffe9a8', 'left');
+    txt(g, `GOAL: ${goal}${done ? '  ✓ DONE' : ''}`, 12, 178, 20, done ? '#a8e6a1' : '#ffe9a8', 'left');
   }
   // Minimap.
   const r = minimapRect();
@@ -406,16 +411,16 @@ export function drawHud(G) {
     // dark plate so it stays readable over any ground behind it.
     if (arrow.y > VIEW_H - 100) {
       const label = `${arrow.label} ${arrow.dist}m`;
-      g.font = 'bold 15px Georgia, serif';
+      g.font = 'bold 20px Georgia, serif';
       const lw = g.measureText(label).width;
       const lx = arrow.x < 220 ? arrow.x + 26 : arrow.x - 26 - lw;
       g.fillStyle = 'rgba(10,8,6,0.85)';
-      g.fillRect(lx - 6, arrow.y - 30 - 11, lw + 12, 22);
-      if (arrow.x < 220) txt(g, label, arrow.x + 26, arrow.y - 30, 15, '#ffd27a', 'left');
-      else txt(g, label, arrow.x - 26, arrow.y - 30, 15, '#ffd27a', 'right');
+      g.fillRect(lx - 6, arrow.y - 30 - 14, lw + 12, 28);
+      if (arrow.x < 220) txt(g, label, arrow.x + 26, arrow.y - 30, 20, '#ffd27a', 'left');
+      else txt(g, label, arrow.x - 26, arrow.y - 30, 20, '#ffd27a', 'right');
     }
-    else if (arrow.x > VIEW_W / 2) txt(g, `${arrow.label} ${arrow.dist}m`, arrow.x - 26, arrow.y, 15, '#ffd27a', 'right');
-    else txt(g, `${arrow.label} ${arrow.dist}m`, arrow.x + 26, arrow.y, 15, '#ffd27a', 'left');
+    else if (arrow.x > VIEW_W / 2) txt(g, `${arrow.label} ${arrow.dist}m`, arrow.x - 26, arrow.y, 20, '#ffd27a', 'right');
+    else txt(g, `${arrow.label} ${arrow.dist}m`, arrow.x + 26, arrow.y, 20, '#ffd27a', 'left');
   }
   // Hotbar / inventory, bottom left.
   const items = [
@@ -432,21 +437,21 @@ export function drawHud(G) {
     g.strokeStyle = '#8a6a3a'; g.lineWidth = 2; g.strokeRect(x, y, 62, 64);
     g.fillStyle = it.c; g.fillRect(x + 19, y + 9, 24, 24);
     txt(g, String(it.n), x + 31, y + 21, 22, '#fff', 'center');
-    txt(g, it.s, x + 31, y + 50, 10, '#e8dcc0', 'center');
+    txt(g, it.s, x + 31, y + 50, 11, '#e8dcc0', 'center');
     // Eat key hint inside the slot's top-right corner — never above it,
     // where it would collide with the edge-arrow label's plate.
     if (it.key) txt(g, `[${it.key}]`, x + 58, y + 9, 11, '#b8a888', 'right');
   });
   // Spear + torch status next to hotbar.
-  txt(g, p.spear === 2 ? 'EMBER SPEAR' : p.spear === 1 ? 'STONE SPEAR' : 'NO SPEAR — press Q', 700, VIEW_H - 52, 17, p.spear ? '#ffe9a8' : '#ff9a7a', 'left');
-  txt(g, p.torch ? 'TORCH LIT' : 'NO TORCH', 700, VIEW_H - 28, 17, p.torch ? '#ffd27a' : '#b8a888', 'left');
+  txt(g, p.spear === 2 ? 'EMBER SPEAR' : p.spear === 1 ? 'STONE SPEAR' : 'NO SPEAR — press Q', 700, VIEW_H - 52, 20, p.spear ? '#ffe9a8' : '#ff9a7a', 'left');
+  txt(g, p.torch ? 'TORCH LIT' : 'NO TORCH', 700, VIEW_H - 28, 20, p.torch ? '#ffd27a' : '#b8a888', 'left');
   if (p.hasRelic) txt(g, '♦ HEART OF THE MARSH — Shadows slowed', 920, VIEW_H - 52, 17, '#ff9a9a', 'left');
   // Rotating tip, bottom right.
   const tip = TIPS[Math.floor(G.time / 6) % TIPS.length];
   txt(g, `TIP: ${tip}`, VIEW_W - 12, VIEW_H - 16, 15, '#c9b896', 'right');
   // Nearby object label — above the hotbar, clear of the edge-arrow label.
   const near = nearestLabel(G);
-  if (near) txt(g, near, VIEW_W / 2, VIEW_H - 128, 18, '#ffe9a8', 'center');
+  if (near) txt(g, near, VIEW_W / 2, VIEW_H - 128, 20, '#ffe9a8', 'center');
   // Crafting menu overlay.
   if (G.crafting.open) drawCrafting(G);
   // Death screen.

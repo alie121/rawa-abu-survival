@@ -5,7 +5,7 @@ import { VIEW_W, VIEW_H, WORLD_W, WORLD_H, dist } from './config.js';
 import { nearestResource, nearestChest } from './world.js';
 import { worldToScreen } from './projection.js';
 
-export function minimapRect() { return { x: VIEW_W - 196, y: 10, w: 186, h: 108 }; }
+export function minimapRect() { return { x: VIEW_W - 196, y: 126, w: 186, h: 108 }; }
 
 export function nearestGoal(G) {
   const p = G.player;

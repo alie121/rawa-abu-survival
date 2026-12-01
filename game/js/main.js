@@ -181,15 +181,25 @@ function frame(now) {
   drawWorld(G);
   ctx.restore();
   drawHud(G);
-  // Scene tag line for the judge, top centre under the fear gauge.
-  // Skipped while the crafting panel is open (it would overlap the panel).
-  if (G.sceneTag && !G.crafting.open) {
-    ctx.font = 'bold 15px Georgia, serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  // Scene tag line for the judge, 20px bold on a dark plate. Centred
+  // under the fear gauge when playing; docked left at (20, 250) while
+  // the crafting panel is open, so the caption never disappears.
+  if (G.sceneTag) {
+    const open = G.crafting.open;
+    ctx.font = 'bold 20px Georgia, serif';
+    ctx.textAlign = open ? 'left' : 'center'; ctx.textBaseline = 'middle';
+    const w = ctx.measureText(G.sceneTag).width;
+    const x = open ? 20 : VIEW_W / 2;
+    const y = open ? 250 : 104;
+    const px = open ? x - 10 : x - w / 2 - 14;
+    ctx.fillStyle = 'rgba(10,8,6,0.85)';
+    ctx.fillRect(px, y - 15, w + 28, 30);
+    ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 1;
+    ctx.strokeRect(px, y - 15, w + 28, 30);
     ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(10,8,6,0.9)';
-    ctx.strokeText(G.sceneTag, VIEW_W / 2, 74);
+    ctx.strokeText(G.sceneTag, x, y);
     ctx.fillStyle = '#ffd27a';
-    ctx.fillText(G.sceneTag, VIEW_W / 2, 74);
+    ctx.fillText(G.sceneTag, x, y);
   }
   requestAnimationFrame(frame);
 }
