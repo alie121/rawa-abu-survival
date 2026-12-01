@@ -4,7 +4,7 @@
 export const WORLD_W = 3200;
 export const WORLD_H = 2400;
 export const VIEW_W = 1280;
-export const VIEW_H = 480;
+export const VIEW_H = 720;
 export const DAY_LEN = 90;            // seconds per full day/night cycle
 export const DAY_END = 55;            // 0..55 day, 55..70 dusk, 70..88 night, 88..90 dawn
 export const DUSK_START = 55;

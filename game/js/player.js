@@ -9,7 +9,7 @@ export function createPlayer(x, y) {
     hp: HP_MAX, hunger: 82, stamina: STAMINA_MAX,
     inv: { wood: 0, stone: 0, berry: 0, fiber: 0, rawMeat: 0, meat: 0 },
     spear: 0, torch: 0, hasRelic: false, relicSlowT: 0,
-    swingT: 0, swingCd: 0, gatherCd: 0, hurtT: 0, stepT: 0, footprints: [],
+    swingT: 0, swingCd: 0, gatherCd: 0, hurtT: 0, eatT: 0, stepT: 0, footprints: [],
   };
 }
 
@@ -28,7 +28,11 @@ export function updatePlayer(G, dt) {
     const c = clampToWorld(nx, ny);
     p.x = c.x; p.y = c.y;
     p.stepT -= dt;
-    if (p.stepT <= 0) { p.stepT = 0.34; G.audio.step(p.sprinting); leaveFootprint(G); }
+    if (p.stepT <= 0) {
+      p.stepT = 0.34; G.audio.step(p.sprinting); leaveFootprint(G);
+      // Step dust: a small grey puff at the feet.
+      G.fx.particles.push({ x: p.x + (Math.random() - 0.5) * 8, y: p.y + 10, vx: (Math.random() - 0.5) * 12, vy: -10 - Math.random() * 8, life: 0.5, max: 0.5, color: 'rgba(200,190,170,0.45)', size: 3 + Math.random() * 2 });
+    }
     if (p.sprinting) p.stamina = Math.max(0, p.stamina - STAMINA_DRAIN * dt);
   }
   if (!p.sprinting) p.stamina = Math.min(STAMINA_MAX, p.stamina + STAMINA_REGEN * dt);
@@ -36,6 +40,7 @@ export function updatePlayer(G, dt) {
   p.swingCd = Math.max(0, p.swingCd - dt);
   p.gatherCd = Math.max(0, p.gatherCd - dt);
   p.hurtT = Math.max(0, p.hurtT - dt);
+  p.eatT = Math.max(0, p.eatT - dt);
   p.relicSlowT = Math.max(0, p.relicSlowT - dt);
   // Mouse aim: spear swings toward the cursor.
   if (G.mouse.active) p.dir = G.mouse.wx >= p.x ? 1 : -1;
@@ -71,6 +76,7 @@ export function gatherAction(G) {
   const r = nearestResource(G.world, p.x, p.y, 78);
   if (!r) return;
   p.gatherCd = 0.32;
+  p.swingT = 0.28; // visible chop swing (hatchet, or spear if equipped)
   r.hp -= 1;
   G.audio.chop();
   G.fx.burst(G, r.x, r.y - 10, '#c9a86a', 8);
@@ -133,6 +139,7 @@ export function eatFood(G, kind) {
   if (kind === 'roastberry' && !nearFire(G)) { G.fx.popup(G, p.x, p.y - 40, 'Need a campfire nearby', '#ff9a7a'); return; }
   p.inv[t.need] -= t.n;
   p.hunger = clamp(p.hunger + t.gain, 0, HUNGER_MAX);
+  p.eatT = 0.5; // hand-to-mouth eat animation
   G.fx.popup(G, p.x, p.y - 40, t.label, '#a8e6a1');
   G.audio.eat();
 }

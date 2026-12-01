@@ -6,22 +6,23 @@ export function createFx() {
 
 export function fxApi(G) {
   return {
-    burst(g, x, y, color, n) {
+    burst(g, x, y, color, n, life) {
       for (let i = 0; i < n; i++) {
         const a = Math.random() * Math.PI * 2, s = 30 + Math.random() * 90;
-        g.fx.particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 20, life: 0.5 + Math.random() * 0.4, max: 0.9, color, size: 2 + Math.random() * 3 });
+        const l = life || 0.5 + Math.random() * 0.4;
+        g.fx.particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 20, life: l, max: Math.max(0.9, l), color, size: 2 + Math.random() * 3 });
       }
     },
-    popup(g, x, y, text, color) {
-      g.fx.popups.push({ x, y, text, color: color || '#ffe9a8', life: 1.6 });
+    popup(g, x, y, text, color, life) {
+      g.fx.popups.push({ x, y, text, color: color || '#ffe9a8', life: life || 1.6 });
       if (g.fx.popups.length > 8) g.fx.popups.shift();
     },
     ember(g, x, y) {
       g.fx.embers.push({ x, y, vy: -26 - Math.random() * 22, vx: (Math.random() - 0.5) * 14, life: 1.4 + Math.random(), size: 1.5 + Math.random() * 2 });
       if (g.fx.embers.length > 60) g.fx.embers.shift();
     },
-    slash(g, x, y, dir) {
-      g.fx.slashes.push({ x, y, dir, life: 0.22 });
+    slash(g, x, y, dir, life) {
+      g.fx.slashes.push({ x, y, dir, life: life || 0.22 });
     },
   };
 }

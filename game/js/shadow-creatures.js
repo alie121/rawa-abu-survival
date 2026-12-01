@@ -48,7 +48,7 @@ export function spawnShadows(G) {
   const y = G.player.y + Math.sin(a) * r * 0.6;
   if (x < 80 || x > 3120 || y < 80 || y > 2320) return;
   if (fireDistance(G, x, y) < 200) return;
-  G.shadows.push({ x, y, hp: 3, state: 'hunt', repelT: 0, fleeT: 0, wob: rng() * 6.28, speed: 62 + Math.min(28, G.time / 90 * 4) });
+  G.shadows.push({ x, y, hp: 3, state: 'hunt', repelT: 0, fleeT: 0, wob: rng() * 6.28, speed: 62 + Math.min(28, G.time / 90 * 4), size: 0.85 + rng() * 0.4, telegraphT: 0, lungeT: 0, smoked: false });
   G.audio.shadowNear();
 }
 
@@ -60,7 +60,12 @@ export function updateShadows(G, dt) {
   for (const s of G.shadows) {
     s.repelT = Math.max(0, s.repelT - dt);
     s.fleeT = Math.max(0, s.fleeT - dt);
+    s.telegraphT = Math.max(0, (s.telegraphT || 0) - dt);
+    s.lungeT = Math.max(0, (s.lungeT || 0) - dt);
     s.wob += dt * 3;
+    // Driven off: dissolve into smoke, once per repel.
+    if (s.repelT > 0 && !s.smoked) { s.smoked = true; G.fx.burst(G, s.x, s.y, '#5a5a6a', 12); }
+    if (s.repelT <= 0) s.smoked = false;
     const dFire = fireDistance(G, s.x, s.y);
     const dPlayer = dist(s.x, s.y, p.x, p.y);
     let vx = 0, vy = 0;
@@ -82,7 +87,15 @@ export function updateShadows(G, dt) {
       s.state = 'stalk';
     } else if (dPlayer < 700) {
       const a = Math.atan2(p.y - s.y, p.x - s.x);
-      vx = Math.cos(a); vy = Math.sin(a);
+      if (s.telegraphT > 0) {
+        // Telegraph: crouch, body stretches 1.3x for 300ms, then lunge.
+        vx = 0; vy = 0;
+      } else if (s.lungeT > 0) {
+        vx = Math.cos(a); vy = Math.sin(a);
+      } else {
+        vx = Math.cos(a); vy = Math.sin(a);
+        if (dPlayer < 120) s.telegraphT = 0.3;
+      }
       s.state = 'hunt';
       // Touch damage + fear spike.
       if (dPlayer < 34) {
@@ -95,7 +108,7 @@ export function updateShadows(G, dt) {
       s.state = 'drift';
       vx = Math.cos(s.wob * 0.4); vy = Math.sin(s.wob * 0.3);
     }
-    const sp = s.speed * slow * (s.state === 'flee' ? 1.5 : s.state === 'stalk' ? 0.85 : 1);
+    const sp = s.speed * slow * (s.state === 'flee' ? 1.5 : s.state === 'stalk' ? 0.85 : s.telegraphT > 0 ? 0 : s.lungeT > 0 ? 1.9 : 1);
     s.x = clamp(s.x + vx * sp * dt + Math.sin(s.wob) * 12 * dt, 40, 3160);
     s.y = clamp(s.y + vy * sp * dt + Math.cos(s.wob * 0.7) * 12 * dt, 40, 2360);
     // Dawn burns them away; a repelled shadow that flees far also dissolves.

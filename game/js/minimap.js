@@ -3,6 +3,7 @@
 // (unopened chest, or the closest berry bush).
 import { VIEW_W, VIEW_H, WORLD_W, WORLD_H, dist } from './config.js';
 import { nearestResource, nearestChest } from './world.js';
+import { worldToScreen } from './projection.js';
 
 export function minimapRect() { return { x: VIEW_W - 196, y: 10, w: 186, h: 108 }; }
 
@@ -19,7 +20,8 @@ export function nearestGoal(G) {
 export function edgeArrow(G, cam) {
   const goal = nearestGoal(G);
   if (!goal) return null;
-  const sx = goal.x - cam.x, sy = goal.y - cam.y;
+  const s = worldToScreen(G, goal.x, goal.y);
+  const sx = s.x, sy = s.y;
   if (sx > 60 && sx < VIEW_W - 60 && sy > 60 && sy < VIEW_H - 60) return null;
   const cx = VIEW_W / 2, cy = VIEW_H / 2;
   const a = Math.atan2(sy - cy, sx - cx);

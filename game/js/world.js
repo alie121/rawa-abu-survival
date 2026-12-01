@@ -9,9 +9,9 @@ export function biomeAt(x, y) {
   return 'forest';
 }
 export const BIOME_COLORS = {
-  marsh: ['#4a5540', '#525e46', '#45503c'],
-  grass: ['#6a5c38', '#75664a', '#615431'],
-  forest: ['#4f4130', '#584a36', '#473a2a'],
+  marsh: ['#557a45', '#587d48', '#527642'],
+  grass: ['#8a7f3e', '#8d823f', '#877c3c'],
+  forest: ['#6b5238', '#6e553b', '#684f36'],
 };
 
 const PROP_KINDS = [

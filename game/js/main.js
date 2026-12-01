@@ -14,7 +14,8 @@ import { createCamera, updateCamera } from './camera.js';
 import { createFx, fxApi, updateFx } from './fx.js';
 import { createAudio } from './audio.js';
 import { createInput, bindInput } from './input.js';
-import { drawWorld, drawHud } from './render.js';
+import { drawWorld, drawHud, CRAFT_RECT } from './render.js';
+import { screenToWorld } from './projection.js';
 import { stageShot, readShotParam } from './shots.js';
 
 const canvas = document.getElementById('game');
@@ -105,24 +106,26 @@ function onAction(code) {
   if (code === 'Digit3') eatFood(G, 'meat');
   if (code === 'MouseClick') {
     if (G.placing) {
-      const wx = G.input.mouse.x + G.camera.x, wy = G.input.mouse.y + G.camera.y;
-      if (placeBuilding(G, G.placing, wx, wy)) { G.stats.crafted++; G.placing = null; }
+      const w = screenToWorld(G, G.input.mouse.x, G.input.mouse.y);
+      if (placeBuilding(G, G.placing, w.x, w.y)) { G.stats.crafted++; G.placing = null; }
     } else if (G.crafting.open) {
-      // Click a recipe row: rows start at y=168 in the crafting panel.
+      // Click a recipe row: rows start at CRAFT_RECT.y + 128 in the panel.
       const mx = G.input.mouse.x, my = G.input.mouse.y;
-      if (mx > 316 && mx < 964 && my > 168 && my < 168 + 40 * 5) {
-        const idx = Math.floor((my - 168) / 40);
+      const cr = CRAFT_RECT;
+      if (mx > cr.x + 16 && mx < cr.x + cr.w - 16 && my > cr.y + 128 && my < cr.y + 128 + 40 * 5) {
+        const idx = Math.floor((my - (cr.y + 128)) / 40);
         const list = recipesFor(G.crafting.tab);
         if (list[idx]) { G.crafting.sel = idx; craftSelected(G); }
       }
-      if (mx > 324 && mx < 780 && my > 118 && my < 148) {
+      if (mx > cr.x + 24 && mx < cr.x + 24 + 450 && my > cr.y + 80 && my < cr.y + 110) {
         const tabs = ['alat', 'bangunan', 'makanan'];
-        const ti = Math.floor((mx - 324) / 150);
+        const ti = Math.floor((mx - (cr.x + 24)) / 150);
         if (tabs[ti]) { G.crafting.tab = tabs[ti]; G.crafting.sel = 0; }
       }
     } else {
-      G.mouse.wx = G.input.mouse.x + G.camera.x;
-      G.mouse.wy = G.input.mouse.y + G.camera.y;
+      const w = screenToWorld(G, G.input.mouse.x, G.input.mouse.y);
+      G.mouse.wx = w.x;
+      G.mouse.wy = w.y;
       attackAction(G);
     }
   }
@@ -158,8 +161,9 @@ function frame(now) {
     updateCamera(G, dt);
     G.crafting.msgT = Math.max(0, (G.crafting.msgT || 0) - dt);
     // Mouse world position for placement + aim.
-    G.mouse.wx = G.input.mouse.x + G.camera.x;
-    G.mouse.wy = G.input.mouse.y + G.camera.y;
+    const w = screenToWorld(G, G.input.mouse.x, G.input.mouse.y);
+    G.mouse.wx = w.x;
+    G.mouse.wy = w.y;
     // Ambience: fire crackle by nearest fire, drone at night.
     let fd = 1e9;
     for (const b of G.buildings) if (b.kind === 'campfire' || b.kind === 'furnace' || b.kind === 'beacon') fd = Math.min(fd, Math.hypot(G.player.x - b.x, G.player.y - b.y));
