@@ -57,14 +57,14 @@ export function gatherAction(G) {
   // Relic first.
   if (!G.world.relic.taken && dist(p.x, p.y, G.world.relic.x, G.world.relic.y) < 70) {
     G.world.relic.taken = true; p.hasRelic = true; p.relicSlowT = 5;
-    G.fx.popup(G, G.world.relic.x, G.world.relic.y - 30, 'JANTUNG RAWA!', '#ffcf5e');
+    G.fx.popup(G, G.world.relic.x, G.world.relic.y - 30, 'HEART OF THE MARSH!', '#ffcf5e');
     G.audio.pickup(); return;
   }
   for (const c of G.world.chests) {
     if (!c.opened && dist(p.x, p.y, c.x, c.y) < 70) {
       c.opened = true;
       p.inv.berry += 4; p.inv.stone += 3;
-      G.fx.popup(G, c.x, c.y - 30, '+4 beri  +3 batu', '#ffd27a');
+      G.fx.popup(G, c.x, c.y - 30, '+4 berries  +3 stone', '#ffd27a');
       G.fx.burst(G, c.x, c.y, '#ffd27a', 14); G.audio.pickup(); return;
     }
   }
@@ -77,7 +77,7 @@ export function gatherAction(G) {
   if (r.hp > 0) { G.fx.popup(G, r.x, r.y - 34, resourceLabel(r).split(' — ')[0], '#e8dcc0'); return; }
   const gain = { tree: ['wood', 3], rock: ['stone', 3], bush: ['berry', 3], grass: ['fiber', 2] }[r.kind];
   p.inv[gain[0]] += gain[1];
-  G.fx.popup(G, r.x, r.y - 34, `+${gain[1]} ${gain[0] === 'wood' ? 'kayu' : gain[0] === 'stone' ? 'batu' : gain[0] === 'berry' ? 'beri' : 'serat'}`, '#ffe9a8');
+  G.fx.popup(G, r.x, r.y - 34, `+${gain[1]} ${gain[0] === 'wood' ? 'wood' : gain[0] === 'stone' ? 'stone' : gain[0] === 'berry' ? 'berries' : 'fiber'}`, '#ffe9a8');
   G.fx.burst(G, r.x, r.y - 10, '#ffe9a8', 12);
   G.audio.pickup();
 }
@@ -86,7 +86,7 @@ export function gatherAction(G) {
 export function attackAction(G) {
   const p = G.player;
   if (p.swingCd > 0 || p.spear === 0) {
-    if (p.spear === 0) G.fx.popup(G, p.x, p.y - 40, 'Butuh tombak! (Q → Alat)', '#ff9a7a');
+    if (p.spear === 0) G.fx.popup(G, p.x, p.y - 40, 'Need a spear! (Q → Tools)', '#ff9a7a');
     return;
   }
   p.swingT = 0.28; p.swingCd = 0.45;
@@ -99,7 +99,7 @@ export function attackAction(G) {
     if (dist(ax, ay, s.x, s.y) < reach) {
       s.repelT = 1.6; s.fleeT = 2.2;
       s.x += p.dir * 46; s.y += (Math.random() - 0.5) * 30;
-      G.fx.popup(G, s.x, s.y - 30, 'Bayangan diusir!', '#b9c8ff');
+      G.fx.popup(G, s.x, s.y - 30, 'Shadow driven off!', '#b9c8ff');
       G.fx.burst(G, s.x, s.y, '#8fa3ff', 16);
       G.audio.hit(); hitAny = true;
     }
@@ -112,7 +112,7 @@ export function attackAction(G) {
       G.audio.hit(); hitAny = true;
       if (pig.hp <= 0) {
         p.inv.rawMeat += 2;
-        G.fx.popup(G, pig.x, pig.y - 30, '+2 daging mentah', '#ffb08a');
+        G.fx.popup(G, pig.x, pig.y - 30, '+2 raw meat', '#ffb08a');
         G.fx.burst(G, pig.x, pig.y, '#ffb08a', 18);
       }
     }
@@ -124,13 +124,13 @@ export function attackAction(G) {
 export function eatFood(G, kind) {
   const p = G.player;
   const table = {
-    berry: { need: 'berry', n: 1, gain: 12, label: 'Beri mentah +12' },
-    roastberry: { need: 'berry', n: 2, gain: 28, label: 'Beri panggang +28' },
-    meat: { need: 'meat', n: 1, gain: 45, label: 'Daging panggang +45' },
+    berry: { need: 'berry', n: 1, gain: 12, label: 'Raw berries +12' },
+    roastberry: { need: 'berry', n: 2, gain: 28, label: 'Roast berries +28' },
+    meat: { need: 'meat', n: 1, gain: 45, label: 'Roast meat +45' },
   };
   const t = table[kind];
   if (!t || p.inv[t.need] < t.n) return;
-  if (kind === 'roastberry' && !nearFire(G)) { G.fx.popup(G, p.x, p.y - 40, 'Butuh api unggun di dekatmu', '#ff9a7a'); return; }
+  if (kind === 'roastberry' && !nearFire(G)) { G.fx.popup(G, p.x, p.y - 40, 'Need a campfire nearby', '#ff9a7a'); return; }
   p.inv[t.need] -= t.n;
   p.hunger = clamp(p.hunger + t.gain, 0, HUNGER_MAX);
   G.fx.popup(G, p.x, p.y - 40, t.label, '#a8e6a1');

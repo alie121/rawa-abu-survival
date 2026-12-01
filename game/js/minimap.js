@@ -9,9 +9,9 @@ export function minimapRect() { return { x: VIEW_W - 196, y: 10, w: 186, h: 108 
 export function nearestGoal(G) {
   const p = G.player;
   const chest = nearestChest(G.world, p.x, p.y);
-  if (chest) return { kind: 'chest', x: chest.x, y: chest.y, label: 'PETI HARTA' };
+  if (chest) return { kind: 'chest', x: chest.x, y: chest.y, label: 'TREASURE CHEST' };
   const bush = nearestResource(G.world, p.x, p.y, 1e9);
-  if (bush) return { kind: 'bush', x: bush.x, y: bush.y, label: 'SEMAK BERI' };
+  if (bush) return { kind: 'bush', x: bush.x, y: bush.y, label: 'BERRY BUSH' };
   return null;
 }
 

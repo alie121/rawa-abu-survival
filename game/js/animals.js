@@ -1,5 +1,5 @@
 // animals.js — neutral wildlife: Babi Abu (huntable for raw meat) and
-// Cendrawa birds (fly off when approached, alive in the dusk sky).
+// Ash Crane birds (fly off when approached, alive in the dusk sky).
 import { WORLD_W, WORLD_H, clamp, dist, makeRng } from './config.js';
 
 export function createAnimals(seed) {

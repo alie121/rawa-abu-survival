@@ -115,7 +115,7 @@ function drawProps(G) {
     } else if (p.kind === 'sign') {
       g.fillStyle = '#5a3a1e'; g.fillRect(-2, -14, 4, 26);
       g.fillStyle = '#8a6a3a'; g.fillRect(-22, -26, 44, 16);
-      g.fillStyle = '#2a1a08'; g.font = 'bold 9px Georgia'; g.textAlign = 'center'; g.fillText('AWAS', 0, -21); g.fillText('MALAM', 0, -13);
+      g.fillStyle = '#2a1a08'; g.font = 'bold 9px Georgia'; g.textAlign = 'center'; g.fillText('BEWARE', 0, -21); g.fillText('THE NIGHT', 0, -13);
     } else if (p.kind === 'stump') {
       g.fillStyle = '#3a2412'; g.beginPath(); g.arc(0, 0, 11, 0, 6.29); g.fill();
       g.fillStyle = '#5a3a1e'; g.beginPath(); g.arc(0, 0, 7, 0, 6.29); g.fill();
@@ -132,7 +132,7 @@ function drawProps(G) {
     g.fillRect(x - 16, y - 10, 32, 20);
     g.fillStyle = '#5a4218'; g.fillRect(x - 16, y - 2, 32, 4);
     if (!c.opened) { g.fillStyle = '#ffd27a'; g.fillRect(x - 3, y - 6, 6, 8); }
-    if (!c.opened) txt(g, 'PETI HARTA', x, y - 26, 13, '#ffd27a', 'center');
+    if (!c.opened) txt(g, 'TREASURE CHEST', x, y - 26, 13, '#ffd27a', 'center');
   }
   // Relic.
   const r = G.world.relic;
@@ -144,7 +144,7 @@ function drawProps(G) {
     g.fillStyle = '#ff5a5a';
     g.beginPath(); g.arc(x, y, 11 * pulse, 0, 6.29); g.fill();
     g.fillStyle = '#ffd2d2'; g.beginPath(); g.arc(x - 3, y - 3, 4, 0, 6.29); g.fill();
-    txt(g, 'JANTUNG RAWA', x, y - 36, 14, '#ff9a9a', 'center');
+    txt(g, 'HEART OF THE MARSH', x, y - 36, 14, '#ff9a9a', 'center');
   }
 }
 
@@ -206,7 +206,7 @@ function drawBuildings(G) {
     g.beginPath(); g.moveTo(x - 5 * fl, y); g.quadraticCurveTo(x - 2, y - fh * 0.7 * fl, x, y - fh * 0.9 * fl); g.quadraticCurveTo(x + 2, y - fh * 0.7 * fl, x + 5 * fl, y); g.fill();
     if (b.kind === 'beacon') { g.fillStyle = '#5a3a1e'; g.fillRect(x - 4, y + 2, 8, 16); }
     if (b.kind === 'furnace') { g.fillStyle = '#7a7568'; g.fillRect(x - 22, y - 4, 8, 12); g.fillRect(x + 14, y - 4, 8, 12); }
-    const label = b.kind === 'campfire' ? 'API UNGGUN' : b.kind === 'furnace' ? 'TUNGKU' : 'MENARA SUAR';
+    const label = b.kind === 'campfire' ? 'CAMPFIRE' : b.kind === 'furnace' ? 'FURNACE' : 'BEACON TOWER';
     txt(g, label, x, y - fh - 22, 13, '#ffb14d', 'center');
   }
 }
@@ -224,7 +224,7 @@ function drawPigs(G) {
     g.fillStyle = '#1a1712'; g.beginPath(); g.arc(x + pig.dir * 20, y - 5 + bob, 1.8, 0, 6.29); g.fill();
     g.strokeStyle = '#6a5a52'; g.lineWidth = 3;
     for (const lx of [-10, 10]) { g.beginPath(); g.moveTo(x + lx, y + 8 + bob); g.lineTo(x + lx, y + 14); g.stroke(); }
-    txt(g, 'BABI ABU', x, y - 26, 12, '#d8c8b8', 'center');
+    txt(g, 'ASH BOAR', x, y - 26, 12, '#d8c8b8', 'center');
   }
 }
 
@@ -262,7 +262,7 @@ function drawPlayer(G) {
     const mx = G.input.mouse.x, my = G.input.mouse.y;
     g.strokeStyle = '#ffd27a'; g.lineWidth = 2; g.setLineDash([6, 4]);
     g.beginPath(); g.arc(mx, my, 22, 0, 6.29); g.stroke(); g.setLineDash([]);
-    txt(g, `Klik untuk pasang — ${G.placing} (Esc batal)`, mx, my - 32, 14, '#ffd27a', 'center');
+    txt(g, `Click to place — ${G.placing} (Esc to cancel)`, mx, my - 32, 14, '#ffd27a', 'center');
   }
 }
 
@@ -283,7 +283,7 @@ function drawShadows(G) {
     g.fillStyle = '#1a1a2a';
     g.beginPath(); g.arc(x - 6, y - 6, 1.4, 0, 6.29); g.fill();
     g.beginPath(); g.arc(x + 6, y - 6, 1.4, 0, 6.29); g.fill();
-    txt(g, s.state === 'flee' ? 'BAYANGAN KABUR' : 'BAYANGAN', x, y - 36, 13, '#b9c8ff', 'center');
+    txt(g, s.state === 'flee' ? 'SHADOW FLEES' : 'SHADOW', x, y - 36, 13, '#b9c8ff', 'center');
   }
 }
 
@@ -297,7 +297,7 @@ function drawBirds(G) {
     g.beginPath(); g.moveTo(x - 11, y - f); g.quadraticCurveTo(x, y + 3, x + 11, y - f); g.stroke();
   }
   const near = G.birds.find((b) => Math.abs(b.x - cam.x - 400) < 400);
-  if (near) txt(g, 'CENDRAWA', near.x - cam.x, near.y - cam.y - 20, 12, '#e8dcc0', 'center');
+  if (near) txt(g, 'ASH CRANE', near.x - cam.x, near.y - cam.y - 20, 12, '#e8dcc0', 'center');
 }
 
 function drawFx(G) {
@@ -391,7 +391,7 @@ export function drawHud(G) {
   g.fillStyle = '#ffb14d'; g.fillRect(10, 44, 420 * timeBar(G.time), 5);
   // Bars: HP / hunger / stamina, big and bold.
   bar(g, 10, 58, 300, 22, p.hp / 100, '#c93a2a', `HP ${Math.ceil(p.hp)}`);
-  bar(g, 10, 86, 300, 20, p.hunger / 100, '#e8a13a', `LAPAR ${Math.ceil(p.hunger)}`);
+  bar(g, 10, 86, 300, 20, p.hunger / 100, '#e8a13a', `HUNGER ${Math.ceil(p.hunger)}`);
   bar(g, 10, 112, 300, 16, p.stamina / 100, '#7ab86a', `STAMINA ${Math.ceil(p.stamina)}`);
   // Fear arc, top centre.
   const fx0 = VIEW_W / 2, fy0 = 30;
@@ -401,12 +401,12 @@ export function drawHud(G) {
   g.beginPath(); g.arc(fx0, fy0, 24, Math.PI * 0.75, Math.PI * 2.25); g.stroke();
   g.strokeStyle = G.fear > 55 ? '#ff3a2a' : '#c96a3a'; g.lineWidth = 7;
   g.beginPath(); g.arc(fx0, fy0, 24, Math.PI * 0.75, Math.PI * (0.75 + 1.5 * (G.fear / 100))); g.stroke();
-  txt(g, 'TAKUT', fx0, fy0 - 2, 13, '#ff9a7a', 'center');
+  txt(g, 'FEAR', fx0, fy0 - 2, 13, '#ff9a7a', 'center');
   txt(g, fearLabel(G.fear), fx0, fy0 + 14, 11, '#ffb0a0', 'center');
   // Goal line under the bars.
   const goal = DAY_GOALS[Math.min(day - 1, DAY_GOALS.length - 1)];
   const done = (day === 1 && G.goalsDone.has('campfire')) || (day === 2 && G.goalsDone.has('wall'));
-  txt(g, `TUJUAN: ${goal}${done ? '  ✓ SELESAI' : ''}`, 12, 152, 16, done ? '#a8e6a1' : '#ffe9a8', 'left');
+  txt(g, `GOAL: ${goal}${done ? '  ✓ DONE' : ''}`, 12, 152, 16, done ? '#a8e6a1' : '#ffe9a8', 'left');
   // Minimap.
   const r = minimapRect();
   g.fillStyle = 'rgba(12,10,8,0.85)'; g.fillRect(r.x - 2, r.y - 2, r.w + 4, r.h + 4);
@@ -414,7 +414,7 @@ export function drawHud(G) {
   g.fillStyle = '#2b3326'; g.fillRect(r.x, r.y, r.w, r.h * 0.33);
   g.fillStyle = '#4a3f28'; g.fillRect(r.x, r.y + r.h * 0.33, r.w, r.h * 0.33);
   g.fillStyle = '#33291d'; g.fillRect(r.x, r.y + r.h * 0.66, r.w, r.h * 0.34);
-  txt(g, 'PETA RAWA', r.x + 6, r.y + 10, 11, '#d8c8a0', 'left');
+  txt(g, 'MARSH MAP', r.x + 6, r.y + 10, 11, '#d8c8a0', 'left');
   for (const b of G.buildings) {
     if (b.kind === 'campfire' || b.kind === 'furnace' || b.kind === 'beacon') {
       const m = toMinimap(r.x, r.y, b.x, b.y);
@@ -441,12 +441,12 @@ export function drawHud(G) {
   }
   // Hotbar / inventory, bottom left.
   const items = [
-    { k: 'wood', n: p.inv.wood, c: '#a8763e', s: 'KAYU', key: '' },
-    { k: 'stone', n: p.inv.stone, c: '#9a9484', s: 'BATU', key: '' },
-    { k: 'berry', n: p.inv.berry, c: '#c94a6a', s: 'BERI', key: '1' },
-    { k: 'fiber', n: p.inv.fiber, c: '#8a7a3a', s: 'SERAT', key: '' },
-    { k: 'rawMeat', n: p.inv.rawMeat, c: '#d88a7a', s: 'DAGING', key: '' },
-    { k: 'meat', n: p.inv.meat, c: '#e8a13a', s: 'PANGGANG', key: '3' },
+    { k: 'wood', n: p.inv.wood, c: '#a8763e', s: 'WOOD', key: '' },
+    { k: 'stone', n: p.inv.stone, c: '#9a9484', s: 'STONE', key: '' },
+    { k: 'berry', n: p.inv.berry, c: '#c94a6a', s: 'BERRIES', key: '1' },
+    { k: 'fiber', n: p.inv.fiber, c: '#8a7a3a', s: 'FIBER', key: '' },
+    { k: 'rawMeat', n: p.inv.rawMeat, c: '#d88a7a', s: 'RAW MEAT', key: '' },
+    { k: 'meat', n: p.inv.meat, c: '#e8a13a', s: 'ROAST MEAT', key: '3' },
   ];
   items.forEach((it, i) => {
     const x = 12 + i * 62, y = VIEW_H - 66;
@@ -454,13 +454,13 @@ export function drawHud(G) {
     g.strokeStyle = '#8a6a3a'; g.lineWidth = 2; g.strokeRect(x, y, 56, 56);
     g.fillStyle = it.c; g.fillRect(x + 16, y + 8, 24, 24);
     txt(g, String(it.n), x + 28, y + 20, 20, '#fff', 'center');
-    txt(g, it.s, x + 28, y + 44, 11, '#e8dcc0', 'center');
+    txt(g, it.s, x + 28, y + 44, 9, '#e8dcc0', 'center');
     if (it.key) txt(g, `[${it.key}]`, x + 28, y - 8, 11, '#b8a888', 'center');
   });
   // Spear + torch status next to hotbar, clear of the goal-arrow label.
-  txt(g, p.spear === 2 ? 'TOMBAK BARUT' : p.spear === 1 ? 'TOMBAK BATU' : 'TANPA TOMBAK — tekan Q', 700, VIEW_H - 44, 16, p.spear ? '#ffe9a8' : '#ff9a7a', 'left');
-  txt(g, p.torch ? 'OBOR MENYALA' : 'TANPA OBOR', 700, VIEW_H - 22, 16, p.torch ? '#ffd27a' : '#b8a888', 'left');
-  if (p.hasRelic) txt(g, '♦ JANTUNG RAWA — Bayangan pelan', 920, VIEW_H - 44, 16, '#ff9a9a', 'left');
+  txt(g, p.spear === 2 ? 'EMBER SPEAR' : p.spear === 1 ? 'STONE SPEAR' : 'NO SPEAR — press Q', 700, VIEW_H - 44, 16, p.spear ? '#ffe9a8' : '#ff9a7a', 'left');
+  txt(g, p.torch ? 'TORCH LIT' : 'NO TORCH', 700, VIEW_H - 22, 16, p.torch ? '#ffd27a' : '#b8a888', 'left');
+  if (p.hasRelic) txt(g, '♦ HEART OF THE MARSH — Shadows slowed', 920, VIEW_H - 44, 16, '#ff9a9a', 'left');
   // Rotating tip, bottom right.
   const tip = TIPS[Math.floor(G.time / 6) % TIPS.length];
   txt(g, `TIP: ${tip}`, VIEW_W - 12, VIEW_H - 14, 14, '#c9b896', 'right');
@@ -477,12 +477,12 @@ export function drawHud(G) {
 
 function nearestLabel(G) {
   const p = G.player;
-  for (const s of G.shadows) if (dist(p.x, p.y, s.x, s.y) < 120) return '⚠ BAYANGAN DEKAT — LARI KE API!';
+  for (const s of G.shadows) if (dist(p.x, p.y, s.x, s.y) < 120) return '⚠ SHADOW NEAR — RUN TO THE FIRE!';
   for (const b of G.buildings) {
-    if (dist(p.x, p.y, b.x, b.y) < 90) return b.kind === 'campfire' ? 'API UNGGUN — aman & panggang di sini' : b.kind === 'wall' ? 'DINDING KAYU' : b.kind === 'furnace' ? 'TUNGKU — masak 2x cepat' : 'MENARA SUAR';
+    if (dist(p.x, p.y, b.x, b.y) < 90) return b.kind === 'campfire' ? 'CAMPFIRE — safe, roast food here' : b.kind === 'wall' ? 'WOODEN WALL' : b.kind === 'furnace' ? 'FURNACE — cooks 2x faster' : 'BEACON TOWER';
   }
-  for (const c of G.world.chests) if (!c.opened && dist(p.x, p.y, c.x, c.y) < 90) return 'PETI HARTA — tekan E untuk membuka';
-  if (!G.world.relic.taken && dist(p.x, p.y, G.world.relic.x, G.world.relic.y) < 90) return 'JANTUNG RAWA — tekan E untuk mengambil';
+  for (const c of G.world.chests) if (!c.opened && dist(p.x, p.y, c.x, c.y) < 90) return 'TREASURE CHEST — press E to open';
+  if (!G.world.relic.taken && dist(p.x, p.y, G.world.relic.x, G.world.relic.y) < 90) return 'HEART OF THE MARSH — press E to take';
   return null;
 }
 
@@ -492,8 +492,8 @@ function drawCrafting(G) {
   const x = 300, y = 60, w = 680, h = 340;
   g.fillStyle = '#1c1712'; g.fillRect(x, y, w, h);
   g.strokeStyle = '#ffb14d'; g.lineWidth = 3; g.strokeRect(x, y, w, h);
-  txt(g, 'KERAJINAN — RAWA ABU', x + 24, y + 28, 22, '#ffd27a', 'left');
-  txt(g, 'Q tutup · W/S pilih · Enter buat', x + w - 24, y + 28, 14, '#b8a888', 'right');
+  txt(g, 'CRAFTING — RAWA ABU', x + 24, y + 28, 22, '#ffd27a', 'left');
+  txt(g, 'Q close · W/S select · Enter craft', x + w - 24, y + 28, 14, '#b8a888', 'right');
   TABS.forEach((t, i) => {
     const tx = x + 24 + i * 150, ty = y + 58;
     g.fillStyle = c.tab === t.id ? '#ffb14d' : '#3a2c1e';
@@ -509,7 +509,7 @@ function drawCrafting(G) {
     const ry = y + 108 + i * 40;
     const afford = (() => { for (const [k, v] of Object.entries(r.cost)) if ((G.player.inv[k] ?? 0) < v) return false; return true; })();
     if (i === c.sel) { g.fillStyle = 'rgba(255,177,77,0.22)'; g.fillRect(x + 16, ry - 16, w - 32, 38); }
-    const cost = Object.entries(r.cost).map(([k, v]) => `${v} ${k === 'wood' ? 'kayu' : k === 'stone' ? 'batu' : k === 'berry' ? 'beri' : k === 'fiber' ? 'serat' : 'daging'}`).join(' + ');
+    const cost = Object.entries(r.cost).map(([k, v]) => `${v} ${k === 'wood' ? 'wood' : k === 'stone' ? 'stone' : k === 'berry' ? 'berries' : k === 'fiber' ? 'fiber' : 'meat'}`).join(' + ');
     txt(g, r.name, x + 28, ry, 18, afford ? '#ffe9a8' : '#8a7a6a', 'left');
     txt(g, cost, x + 300, ry, 16, afford ? '#ffd27a' : '#ff8a7a', 'left');
     txt(g, r.desc, x + 28, ry + 18, 12, '#b8a888', 'left');
@@ -521,21 +521,21 @@ function drawCrafting(G) {
 function drawDeath(G) {
   const g = G.ctx;
   g.fillStyle = 'rgba(8,4,4,0.85)'; g.fillRect(0, 0, VIEW_W, VIEW_H);
-  txt(g, 'ARU GUGUR DI RAWA ABU', VIEW_W / 2, 140, 36, '#ff6a5a', 'center');
+  txt(g, 'ARU FALLS IN RAWA ABU', VIEW_W / 2, 140, 36, '#ff6a5a', 'center');
   const s = G.deathStats || { day: 1, time: 0, gathered: 0, crafted: 0, shadowsDriven: 0, pigsHunted: 0 };
-  txt(g, `Bertahan sampai Hari ke-${s.day}  ·  ${s.time} detik di rawa`, VIEW_W / 2, 190, 20, '#ffe9a8', 'center');
-  txt(g, `Kumpul: ${s.gathered}  ·  Craft: ${s.crafted}  ·  Bayangan diusir: ${s.shadowsDriven}  ·  Babi diburu: ${s.pigsHunted}`, VIEW_W / 2, 224, 18, '#d8c8b8', 'center');
-  txt(g, 'Rawa tidak pernah tidur. Coba lagi — tekan R', VIEW_W / 2, 268, 18, '#b8a888', 'center');
-  txt(g, '[ R ]  COBA LAGI', VIEW_W / 2, 316, 24, '#ffd27a', 'center');
+  txt(g, `Survived to Day ${s.day}  ·  ${s.time} seconds in the marsh`, VIEW_W / 2, 190, 20, '#ffe9a8', 'center');
+  txt(g, `Gathered: ${s.gathered}  ·  Crafted: ${s.crafted}  ·  Shadows driven off: ${s.shadowsDriven}  ·  Boars hunted: ${s.pigsHunted}`, VIEW_W / 2, 224, 18, '#d8c8b8', 'center');
+  txt(g, 'The marsh never sleeps. Try again — press R', VIEW_W / 2, 268, 18, '#b8a888', 'center');
+  txt(g, '[ R ]  TRY AGAIN', VIEW_W / 2, 316, 24, '#ffd27a', 'center');
 }
 
 function drawTitle(G) {
   const g = G.ctx;
   g.fillStyle = 'rgba(8,6,4,0.78)'; g.fillRect(0, 0, VIEW_W, VIEW_H);
   txt(g, 'RAWA ABU', VIEW_W / 2, 110, 58, '#ffb14d', 'center');
-  txt(g, 'Penyintas terakhir di rawa berkabut pasca-erupsi', VIEW_W / 2, 156, 20, '#e8dcc0', 'center');
-  txt(g, 'Kumpulkan kayu, batu, beri & serat. Buat obor & api unggun sebelum senja.', VIEW_W / 2, 196, 17, '#d8c8b8', 'center');
-  txt(g, 'Malam adalah milik Bayangan — mereka takut api, tapi tidak bisa dibunuh.', VIEW_W / 2, 222, 17, '#d8c8b8', 'center');
-  txt(g, 'WASD gerak · Shift lari · E kumpul · Spasi/klik serang · Q crafting · F bangun', VIEW_W / 2, 262, 16, '#b8a888', 'center');
-  txt(g, 'KLIK / TEKAN APA SAJA UNTUK MULAI', VIEW_W / 2, 316, 22, '#ffd27a', 'center');
+  txt(g, 'The last survivor in the foggy marsh after the eruption', VIEW_W / 2, 156, 20, '#e8dcc0', 'center');
+  txt(g, 'Gather wood, stone, berries & fiber. Craft a torch & campfire before dusk.', VIEW_W / 2, 196, 17, '#d8c8b8', 'center');
+  txt(g, 'The night belongs to the Shadows — they fear fire, but cannot be killed.', VIEW_W / 2, 222, 17, '#d8c8b8', 'center');
+  txt(g, 'WASD move · Shift sprint · E gather · Space/click attack · Q craft · F build', VIEW_W / 2, 262, 16, '#b8a888', 'center');
+  txt(g, 'CLICK / PRESS ANY KEY TO START', VIEW_W / 2, 316, 22, '#ffd27a', 'center');
 }

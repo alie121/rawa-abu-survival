@@ -30,8 +30,8 @@ function nearFireLight(G) {
 }
 
 export function fearLabel(f) {
-  if (f < 25) return 'Tenang';
-  if (f < 55) return 'Waspada';
-  if (f < 80) return 'TAKUT';
-  return 'PANIK!';
+  if (f < 25) return 'Calm';
+  if (f < 55) return 'Wary';
+  if (f < 80) return 'AFRAID';
+  return 'PANIC!';
 }

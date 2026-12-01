@@ -17,7 +17,7 @@ export function canAfford(G, recipe) {
   return true;
 }
 function costText(recipe) {
-  return Object.entries(recipe.cost).map(([k, v]) => `${v} ${k === 'wood' ? 'kayu' : k === 'stone' ? 'batu' : k === 'berry' ? 'beri' : k === 'fiber' ? 'serat' : 'daging'}`).join(' + ');
+  return Object.entries(recipe.cost).map(([k, v]) => `${v} ${k === 'wood' ? 'wood' : k === 'stone' ? 'stone' : k === 'berry' ? 'berries' : k === 'fiber' ? 'fiber' : 'meat'}`).join(' + ');
 }
 
 export function craftSelected(G) {
@@ -26,9 +26,9 @@ export function craftSelected(G) {
   const r = list[c.sel];
   if (!r) return;
   const p = G.player;
-  if (!canAfford(G, r)) { c.msg = 'Resource kurang!'; c.msgT = 1.6; G.audio.deny(); return; }
+  if (!canAfford(G, r)) { c.msg = 'Not enough resources!'; c.msgT = 1.6; G.audio.deny(); return; }
   if ((r.id === 'roastberry' || r.id === 'roastmeat') && !nearFire(G)) {
-    c.msg = 'Butuh api unggun / tungku di dekatmu!'; c.msgT = 2; G.audio.deny(); return;
+    c.msg = 'Need a campfire / furnace nearby!'; c.msgT = 2; G.audio.deny(); return;
   }
   for (const [k, v] of Object.entries(r.cost)) p.inv[k] -= v;
   if (r.id === 'torch') { p.torch = 1; }

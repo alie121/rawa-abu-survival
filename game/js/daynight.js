@@ -34,10 +34,10 @@ export function skyColors(t) {
 export function phaseLabel(t) {
   const p = phaseAt(t);
   const d = dayNumber(t);
-  if (p === 'day') return `HARI KE-${d} — SIANG`;
-  if (p === 'dusk') return `HARI KE-${d} — SENJA: BAYANGAN DATANG`;
-  if (p === 'night') return `MALAM KE-${d} — BAYANGAN MENGINCAR`;
-  return `HARI KE-${d} — SUBUH BERKABUT`;
+  if (p === 'day') return `DAY ${d} — DAYLIGHT`;
+  if (p === 'dusk') return `DAY ${d} — DUSK: SHADOWS COMING`;
+  if (p === 'night') return `NIGHT ${d} — SHADOWS ON THE HUNT`;
+  return `DAY ${d} — FOGGY DAWN`;
 }
 export function timeBar(t) {
   // Fraction of the current day elapsed, for the thin day-progress bar.

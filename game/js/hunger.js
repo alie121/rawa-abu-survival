@@ -8,7 +8,7 @@ export function updateHunger(G, dt) {
   p.hunger = Math.max(0, p.hunger - HUNGER_DRAIN * dt);
   if (p.hunger <= 0) {
     p.hp = Math.max(0, p.hp - STARVE_DPS * dt);
-    if (Math.random() < dt * 0.5) G.fx.popup(G, p.x, p.y - 44, 'KELAPARAN!', '#ff8a7a');
+    if (Math.random() < dt * 0.5) G.fx.popup(G, p.x, p.y - 44, 'STARVING!', '#ff8a7a');
   }
   if (p.hp <= 0 && !G.dead) die(G);
 }

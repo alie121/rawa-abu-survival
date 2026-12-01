@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-survival-game-20261130-2200/alie121/rawa-abu-survival/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
 [![reward](https://make.fun/badge/best-survival-game-20261130-2200/alie121/rawa-abu-survival/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200?utm_source=github&utm_medium=readme&utm_campaign=best-survival-game-20261130-2200)
 
-Rawa Abu — a top-down 2D survival game in vanilla canvas. You are Aru, the last survivor of an ash marsh after an eruption. Gather wood, stone, berries and fibre; craft torches, spears and campfires; keep your hunger up; and survive the night, when the Bayangan — liquid dark that fears fire and cannot be killed, only driven off — come hunting. A 90-second day/night cycle, fear meter, stamina sprinting, neutral wildlife (Babi Abu to hunt, Cendrawa birds), treasure chests, and one relic: the Jantung Rawa.
+Rawa Abu — a top-down 2D survival game in vanilla canvas. You are Aru, the last survivor of an ash marsh after an eruption. Gather wood, stone, berries and fiber; craft torches, spears and campfires; keep your hunger up; and survive the night, when the Shadows — liquid dark that fears fire and cannot be killed, only driven off — come hunting. A 90-second day/night cycle, fear meter, stamina sprinting, neutral wildlife (Ash Boars to hunt, Ash Crane birds), treasure chests, and one relic: the Heart of the Marsh.
 
 ## Run it
 

@@ -15,14 +15,14 @@ export const BIOME_COLORS = {
 };
 
 const PROP_KINDS = [
-  { kind: 'skull', label: 'Tengkorak hewan' },
-  { kind: 'menhir', label: 'Menhir berlumut' },
-  { kind: 'raft', label: 'Rakit rusak' },
-  { kind: 'cart', label: 'Kerangka gerobak' },
-  { kind: 'sign', label: 'Papan: "Awas Malam"' },
-  { kind: 'bones', label: 'Tulang berserak' },
-  { kind: 'stump', label: 'Tunggul hangus' },
-  { kind: 'shrine', label: 'Sesajen rawa' },
+  { kind: 'skull', label: 'Animal skull' },
+  { kind: 'menhir', label: 'Mossy menhir' },
+  { kind: 'raft', label: 'Broken raft' },
+  { kind: 'cart', label: 'Cart wreck' },
+  { kind: 'sign', label: 'Sign: "Beware the Night"' },
+  { kind: 'bones', label: 'Scattered bones' },
+  { kind: 'stump', label: 'Charred stump' },
+  { kind: 'shrine', label: 'Marsh offering' },
 ];
 
 export function createWorld(seed) {
@@ -83,7 +83,7 @@ export function nearestChest(world, x, y) {
   return best;
 }
 export function resourceLabel(r) {
-  return { tree: 'Pohon Hangus — kayu', rock: 'Bebatuan — batu', bush: 'Semak Beri — beri', grass: 'Rumput — serat' }[r.kind];
+  return { tree: 'Charred tree — wood', rock: 'Boulders — stone', bush: 'Berry bush — berries', grass: 'Grass — fiber' }[r.kind];
 }
 export function clampToWorld(x, y) {
   return { x: clamp(x, 40, WORLD_W - 40), y: clamp(y, 40, WORLD_H - 40) };

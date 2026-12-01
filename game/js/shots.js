@@ -21,9 +21,9 @@ export function stageShot(G, name) {
     G.world.resources.push({ kind, x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * 0.6, hp: 3, sway: i, berries: 3 });
   });
   G.world.props.push(
-    { kind: 'sign', label: 'Papan: "Awas Malam"', x: cx - 260, y: cy + 150, rot: 0 },
-    { kind: 'skull', label: 'Tengkorak hewan', x: cx + 330, y: cy + 150, rot: 0 },
-    { kind: 'menhir', label: 'Menhir berlumut', x: cx - 380, y: cy - 120, rot: 0 },
+    { kind: 'sign', label: 'Sign: "Beware the Night"', x: cx - 260, y: cy + 150, rot: 0 },
+    { kind: 'skull', label: 'Animal skull', x: cx + 330, y: cy + 150, rot: 0 },
+    { kind: 'menhir', label: 'Mossy menhir', x: cx - 380, y: cy - 120, rot: 0 },
   );
   G.buildings = [
     { kind: 'campfire', x: cx + 120, y: cy + 40, hp: 9999, flick: 0 },
@@ -47,9 +47,9 @@ export function stageShot(G, name) {
     ];
     G.shadows = [{ x: cx + 430, y: cy - 30, hp: 3, state: 'hunt', repelT: 0, fleeT: 0, wob: 1, speed: 60 }];
     G.fear = 34;
-    G.sceneTag = 'SENJA KEEMASAN — API UNGGUN MENYALA, BAYANGAN MENDEKAT';
+    G.sceneTag = 'GOLDEN AFTERNOON — CAMPFIRE LIT, SHADOWS CLOSING IN';
   } else if (name === 'night') {
-    G.time = 78; // deep night
+    G.time = 258; // deep night, night 3
     p.x = cx; p.y = cy;
     p.hp = 64; p.hunger = 52; p.stamina = 40;
     G.shadows = [
@@ -58,7 +58,7 @@ export function stageShot(G, name) {
       { x: cx + 180, y: cy + 190, hp: 3, state: 'hunt', repelT: 0, fleeT: 0, wob: 3, speed: 66 },
     ];
     G.fear = 82;
-    G.sceneTag = 'MALAM KE-3 — BAYANGAN MENGINCAR API UNGGUN';
+    G.sceneTag = 'NIGHT 3 — SHADOWS HUNT THE CAMPFIRE';
   } else if (name === 'craft') {
     G.time = 30; // bright day, crafting menu open
     p.x = cx; p.y = cy;
@@ -67,7 +67,7 @@ export function stageShot(G, name) {
       { x: cx + 280, y: cy - 100, hp: 2, dir: 1, wanderT: 2, fleeT: 0, vx: 0, vy: 0, graze: 1 },
       { x: cx - 280, y: cy + 140, hp: 2, dir: -1, wanderT: 2, fleeT: 0, vx: 0, vy: 0, graze: 2 },
     ];
-    G.sceneTag = 'SIANG — MERANCANG PERTAHANAN SEBELUM SENJA';
+    G.sceneTag = 'DAYLIGHT — PLANNING DEFENSES BEFORE DUSK';
   } else if (name === 'combat') {
     G.time = 62; // dusk, fight at the fire line
     p.x = cx; p.y = cy;
@@ -77,8 +77,8 @@ export function stageShot(G, name) {
     G.pigs = [{ x: cx + 240, y: cy + 90, hp: 1, dir: -1, wanderT: 0, fleeT: 1.5, vx: -60, vy: 0, graze: 1 }];
     G.fear = 58;
     G.fx.burst(G, cx + 110, cy - 10, '#8fa3ff', 14);
-    G.fx.popup(G, cx + 110, cy - 40, 'Bayangan diusir!', '#b9c8ff');
-    G.sceneTag = 'SENJA — TOMBAK BARUT MENGUSIR BAYANGAN';
+    G.fx.popup(G, cx + 110, cy - 40, 'Shadow driven off!', '#b9c8ff');
+    G.sceneTag = 'DUSK — EMBER SPEAR DRIVES OFF A SHADOW';
   }
   // Camera centred on the player, then the loop's updateCamera takes over.
   G.camera.x = p.x - 640;

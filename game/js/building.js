@@ -14,7 +14,7 @@ export function placeBuilding(G, kind, x, y) {
   G.buildings.push({ kind, x, y, hp: BUILD_HP[kind] ?? 40, flick: Math.random() * 6 });
   G.audio.build();
   G.fx.burst(G, x, y - 10, '#ffb14d', 18);
-  G.fx.popup(G, x, y - 40, kind === 'campfire' ? 'API UNGGUN menyala!' : kind === 'furnace' ? 'TUNGKU menyala!' : kind === 'beacon' ? 'MENARA SUAR menyala!' : kind === 'wall' ? 'Dinding terpasang' : 'Pagar runcing terpasang', '#ffe9a8');
+  G.fx.popup(G, x, y - 40, kind === 'campfire' ? 'CAMPFIRE lit!' : kind === 'furnace' ? 'FURNACE lit!' : kind === 'beacon' ? 'BEACON TOWER lit!' : kind === 'wall' ? 'Wall placed' : 'Spike fence placed', '#ffe9a8');
   if (kind === 'campfire') G.goalsDone.add('campfire');
   if (kind === 'wall') G.goalsDone.add('wall');
   return true;
